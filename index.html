@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מחשבות מחלישות</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #eaf4ff;
+      --panel: #ffffff;
+      --line: #c6ddff;
+      --text: #0f172a;
+      --muted: #334155;
+      --accent: #0f4c81;
+      --accent-soft: #1d4ed8;
+      --cyan: #22d3ee;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top, #ffffff 0%, #edf6ff 35%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 18px 60px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 10px 26px rgba(15, 76, 129, 0.12);
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 { margin-top: 0; }
+    h1 { font-size: 1.6rem; color: var(--accent); text-shadow: 0 1px 0 #dbeafe; }
+    h2 { font-size: 1.08rem; margin-bottom: 8px; }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-top: -6px;
+      margin-bottom: 10px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto auto auto;
+      gap: 10px;
+      align-items: center;
+      border-top: 1px solid #f2ece6;
+      padding: 10px 0;
+    }
+
+    .row:first-of-type { border-top: 0; }
+
+    .label-cell {
+      font-size: 0.98rem;
+      padding-left: 6px;
+    }
+
+    .score-cell {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .score-cell input[type="radio"] {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      margin: 0;
+    }
+
+    .mini-label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: inline-block;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 4px 0 10px;
+    }
+
+    .reflection-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .reflection-list li {
+      margin-bottom: 14px;
+    }
+
+    .reflection-list label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea { min-height: 72px; resize: vertical; }
+
+    .stars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .stars label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: #fff;
+      font-size: 0.95rem;
+    }
+
+    .stars input[type="radio"] { accent-color: var(--accent); }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 920px) {
+      .row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .score-cell {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <h1>שאלון מעקב שבועי לחיווט מחדש של מחשבות מחלישות</h1>
+      <p class="subtitle">בסוף כל שבוע הקדישו 10–15 דקות למילוי השאלון. המטרה אינה להיות מושלמים, אלא לזהות התקדמות ולחזק את היכולת לבחור מחשבות ותגובות חדשות.</p>
+    </section>
+
+    <section class="card">
+      <h2>חלק א': שלב הזיהוי</h2>
+      <p class="section-note">דרגו מ-1 עד 5: 1 = כלל לא, 5 = במידה רבה מאוד</p>
+
+      <div class="row"><div class="label-cell">השבוע זיהיתי מחשבות של ביקורת עצמית.</div>
+        <label class="score-cell"><input type="radio" name="a1" value="1" /><span class="mini-label">1</span></label>
+        <label class="score-cell"><input type="radio" name="a1" value="2" /><span class="mini-label">2</span></label>
+        <label class="score-cell"><input type="radio" name="a1" value="3" /><span class="mini-label">3</span></label>
+        <label class="score-cell"><input type="radio" name="a1" value="4" /><span class="mini-label">4</span></label>
+        <label class="score-cell"><input type="radio" name="a1" value="5" /><span class="mini-label">5</span></label>
+      </div>
+
+      <div class="row"><div class="label-cell">שמתי לב למחשבות קטסטרופליות או מפחידות.</div>
+        <label class="score-cell"><input type="radio" name="a2" value="1" /><span class="mini-label">1</span></label>
+        <label class="score-cell"><input type="radio" name="a2" value="2" /><span class="mini-label">2</span></label>
+        <label class="score-cell"><input type="radio" name="a2" value="3" /><span class="mini-label">3</span></label>
+        <label class="score-cell"><input type="radio" name="a2" value="4" /><span class="mini-label">4</span></label>
+        <label class="score-cell"><input type="radio" name="a2" value="5" /><span class="mini-label">5</span></label>
+      </div>
+
+      <div class="row"><div class="label-cell">הבחנתי בדפוסי ריצוי או ביטול עצמי.</div>
+        <label class="score-cell"><input type="radio" name="a3" value="1" /><span class="mini-label">1</span></label>
+        <label class="score-cell"><input type="radio" name="a3" value="2" /><span class="mini-label">2</span></label>
+        <label class="score-cell"><input type="radio" name="a3" value="3" /><span class="mini-label">3</span></label>
+        <label class="score-cell"><input type="radio" name="a3" value="4" /><span class="mini-label">4</span></label>
+        <label class="score-cell"><input type="radio" name="a3" value="5" /><span class="mini-label">5</span></label>
+      </div>
+
+      <div class="row"><div class="label-cell">הצלחתי לזהות מחשבה אוטומטית לפני שפעלתי מתוכה.</div>
+        <label class="score-cell"><input type="radio" name="a4" value="1" /><span class="mini-label">1</span></label>
+        <label class="score-cell"><input type="radio" name="a4" value="2" /><span class="mini-label">2</span></label>
+        <label class="score-cell"><input type="radio" name="a4" value="3" /><span class="mini-label">3</span></label>
+        <label class="score-cell"><input type="radio" name="a4" value="4" /><span class="mini-label">4</span></label>
+        <label class="score-cell"><input type="radio" name="a4" value="5" /><span class="mini-label">5</span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>חלק ב': שלב העצירה</h2>
+      <div class="row"><div class="label-cell">עצרתי מחשבות מחלישות ברגע האמת.</div>
+        <label class="score-cell"><input type="radio" name="b1" value="1" /><span class="mini-label">1</span></label>
+        <label class="score-cell"><input type="radio" name="b1" value="2" /><span class="mini-label">2</span></label>
+        <label class="score-cell"><input type="radio" name="b1" value="3" /><span class="mini-label">3</span></label>
+        <label class="score-cell"><input type="radio" name="b1" value="4" /><span class="mini-label">4</span></label>
+        <label class="score-cell"><input type="radio" name="b1" value="5" /><span class="mini-label">5</span></label>
+      </div>
+
+      <div class="row"><div class="label-cell">הצלחתי להפריד בין עצמי למחשבות מחלישות.</div>
+        <label class="score-cell"><input type="radio" name="b2" value="1" /><span class="mini-label">1</span></label>
+        <label class="score-cell"><input type="radio" name="b2" value="2" /><span class="mini-label">2</span></label>
+        <label class="score-cell"><input type="radio" name="b2" value="3" /><span class="mini-label">3</span></label>
+        <label class="score-cell"><input type="radio" name="b2" value="4" /><span class="mini-label">4</span></label>
+        <label class="score-cell"><input type="radio" name="b2" value="5" /><span class="mini-label">5</span></label>
+      </div>
+
+      <div class="row"><div class="label-cell">אמרתי למחשבות מחלישות: לא תודה.</div>
+        <label class="score-cell"><input type="radio" name="b3" value="1" /><span class="mini-label">1</span></label>
+        <label class="score-cell"><input type="radio" name="b3" value="2" /><span class="mini-label">2</span></label>
+        <label class="score-cell"><input type="radio" name="b3" value="3" /><span class="mini-label">3</span></label>
+        <label class="score-cell"><input type="radio" name="b3" value="4" /><span class="mini-label">4</span></label>
+        <label class="score-cell"><input type="radio" name="b3" value="5" /><span class="mini-label">5</span></label>
+      </div>
+
+      <div class="row"><div class="label-cell">הייתי פחות בטוח/ה שהמחשבה האוטומטית היא האמת היחידה.</div>
+        <label class="score-cell"><input type="radio" name="b4" value="1" /><span class="mini-label">1</span></label>
+        <label class="score-cell"><input type="radio" name="b4" value="2" /><span class="mini-label">2</span></label>
+        <label class="score-cell"><input type="radio" name="b4" value="3" /><span class="mini-label">3</span></label>
+        <label class="score-cell"><input type="radio" name="b4" value="4" /><span class="mini-label">4</span></label>
+        <label class="score-cell"><input type="radio" name="b4" value="5" /><span class="mini-label">5</span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>חלק ג': שלב ההחלפה</h2>
+      <div class="row"><div class="label-cell">הצלחתי ליצור מחשבה מאוזנת במקום מחשבה מחלישה.</div>
+        <label class="score-cell"><input type="radio" name="c1" value="1" /><span class="mini-label">1</span></label>
+        <label class="score-cell"><input type="radio" name="c1" value="2" /><span class="mini-label">2</span></label>
+        <label class="score-cell"><input type="radio" name="c1" value="3" /><span class="mini-label">3</span></label>
+        <label class="score-cell"><input type="radio" name="c1" value="4" /><span class="mini-label">4</span></label>
+        <label class="score-cell"><input type="radio" name="c1" value="5" /><span class="mini-label">5</span></label>
+      </div>
+
+      <div class="row"><div class="label-cell">השתמשתי במשפט עוגן.</div>
+        <label class="score-cell"><input type="radio" name="c2" value="1" /><span class="mini-label">1</span></label>
+        <label class="score-cell"><input type="radio" name="c2" value="2" /><span class="mini-label">2</span></label>
+        <label class="score-cell"><input type="radio" name="c2" value="3" /><span class="mini-label">3</span></label>
+        <label class="score-cell"><input type="radio" name="c2" value="4" /><span class="mini-label">4</span></label>
+        <label class="score-cell"><input type="radio" name="c2" value="5" /><span class="mini-label">5</span></label>
+      </div>
+
+      <div class="row"><div class="label-cell">דיברתי אל עצמי באופן מכבד יותר.</div>
+        <label class="score-cell"><input type="radio" name="c3" value="1" /><span class="mini-label">1</span></label>
+        <label class="score-cell"><input type="radio" name="c3" value="2" /><span class="mini-label">2</span></label>
+        <label class="score-cell"><input type="radio" name="c3" value="3" /><span class="mini-label">3</span></label>
+        <label class="score-cell"><input type="radio" name="c3" value="4" /><span class="mini-label">4</span></label>
+        <label class="score-cell"><input type="radio" name="c3" value="5" /><span class="mini-label">5</span></label>
+      </div>
+
+      <div class="row"><div class="label-cell">השתמשתי בתנועה, תזונה ומערך התמיכה שלי כדי להפחית את הסבירות למחשבות רעילות.</div>
+        <label class="score-cell"><input type="radio" name="c4" value="1" /><span class="mini-label">1</span></label>
+        <label class="score-cell"><input type="radio" name="c4" value="2" /><span class="mini-label">2</span></label>
+        <label class="score-cell"><input type="radio" name="c4" value="3" /><span class="mini-label">3</span></label>
+        <label class="score-cell"><input type="radio" name="c4" value="4" /><span class="mini-label">4</span></label>
+        <label class="score-cell"><input type="radio" name="c4" value="5" /><span class="mini-label">5</span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>חלק ד': פעולה חדשה</h2>
+      <div class="row"><div class="label-cell">פעלתי לפחות פעם אחת בניגוד לדפוס הישן.</div>
+        <label class="score-cell"><input type="radio" name="d1" value="1" /><span class="mini-label">1</span></label>
+        <label class="score-cell"><input type="radio" name="d1" value="2" /><span class="mini-label">2</span></label>
+        <label class="score-cell"><input type="radio" name="d1" value="3" /><span class="mini-label">3</span></label>
+        <label class="score-cell"><input type="radio" name="d1" value="4" /><span class="mini-label">4</span></label>
+        <label class="score-cell"><input type="radio" name="d1" value="5" /><span class="mini-label">5</span></label>
+      </div>
+
+      <div class="row"><div class="label-cell">הצבתי גבול.</div>
+        <label class="score-cell"><input type="radio" name="d2" value="1" /><span class="mini-label">1</span></label>
+        <label class="score-cell"><input type="radio" name="d2" value="2" /><span class="mini-label">2</span></label>
+        <label class="score-cell"><input type="radio" name="d2" value="3" /><span class="mini-label">3</span></label>
+        <label class="score-cell"><input type="radio" name="d2" value="4" /><span class="mini-label">4</span></label>
+        <label class="score-cell"><input type="radio" name="d2" value="5" /><span class="mini-label">5</span></label>
+      </div>
+
+      <div class="row"><div class="label-cell">ביקשתי עזרה או תמיכה.</div>
+        <label class="score-cell"><input type="radio" name="d3" value="1" /><span class="mini-label">1</span></label>
+        <label class="score-cell"><input type="radio" name="d3" value="2" /><span class="mini-label">2</span></label>
+        <label class="score-cell"><input type="radio" name="d3" value="3" /><span class="mini-label">3</span></label>
+        <label class="score-cell"><input type="radio" name="d3" value="4" /><span class="mini-label">4</span></label>
+        <label class="score-cell"><input type="radio" name="d3" value="5" /><span class="mini-label">5</span></label>
+      </div>
+
+      <div class="row"><div class="label-cell">כיבדתי צורך אישי שלי.</div>
+        <label class="score-cell"><input type="radio" name="d4" value="1" /><span class="mini-label">1</span></label>
+        <label class="score-cell"><input type="radio" name="d4" value="2" /><span class="mini-label">2</span></label>
+        <label class="score-cell"><input type="radio" name="d4" value="3" /><span class="mini-label">3</span></label>
+        <label class="score-cell"><input type="radio" name="d4" value="4" /><span class="mini-label">4</span></label>
+        <label class="score-cell"><input type="radio" name="d4" value="5" /><span class="mini-label">5</span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>שאלות פתוחות:</h2>
+      <ul class="reflection-list">
+        <li><label for="q1">1. מה הייתה המחשבה המחלישה שחזרה הכי הרבה השבוע?</label><textarea id="q1"></textarea></li>
+        <li><label for="q2">2. מה הייתה המחשבה החדשה שבחרתי במקומה?</label><textarea id="q2"></textarea></li>
+        <li><label for="q3">3. באיזה רגע הייתי גאה בעצמי השבוע?</label><textarea id="q3"></textarea></li>
+        <li><label for="q4">4. איזה דפוס ישן הופיע השבוע?</label><textarea id="q4"></textarea></li>
+        <li><label for="q5">5. מה עשיתי אחרת מבעבר?</label><textarea id="q5"></textarea></li>
+        <li><label for="q6">6. מה למדתי על עצמי השבוע?</label><textarea id="q6"></textarea></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>סיכום שבועי</h2>
+      <p>השבוע אני נותן/ת לעצמי ציון על התהליך:</p>
+      <div class="stars">
+        <label><input type="radio" name="score" value="1" /> ⭐ 1</label>
+        <label><input type="radio" name="score" value="2" /> ⭐ 2</label>
+        <label><input type="radio" name="score" value="3" /> ⭐ 3</label>
+        <label><input type="radio" name="score" value="4" /> ⭐ 4</label>
+        <label><input type="radio" name="score" value="5" /> ⭐ 5</label>
+        <label><input type="radio" name="score" value="6" /> ⭐ 6</label>
+        <label><input type="radio" name="score" value="7" /> ⭐ 7</label>
+        <label><input type="radio" name="score" value="8" /> ⭐ 8</label>
+        <label><input type="radio" name="score" value="9" /> ⭐ 9</label>
+        <label><input type="radio" name="score" value="10" /> ⭐ 10</label>
+      </div>
+
+      <ul class="reflection-list" style="margin-top: 16px;">
+        <li><label for="achievement">ההישג הקטן שאני בוחר/ת לחגוג השבוע:</label><textarea id="achievement"></textarea></li>
+      </ul>
+      <p class="footer-note">אם תרצה, אוכל גם להפוך את זה לקובץ PDF או ל-form שמאפשר שמירת תשובות ישירות.</p>
+    </section>
+  </main>
+</body>
+</html>
